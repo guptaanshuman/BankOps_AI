@@ -1,0 +1,8 @@
+Document: Card Dispute and Servicing Guidelines
+Source ID: CARD-SOP-003
+Version: 1.0 (mock training data)
+1. For an unrecognized card transaction, advise the customer to contact the bank through the official channel immediately and follow the bank's card-blocking procedure.
+2. Record transaction date, amount, merchant descriptor, and whether the card is still in the customer's possession through approved secure channels.
+3. Dispute eligibility, provisional credits, investigation timelines, and liability depend on the current card agreement and applicable rules. Do not guarantee an outcome.
+4. Requests involving unauthorized access, suspected fraud, or account takeover must be escalated to the fraud operations team.
+5. Never request a PIN, CVV, full card number, password, or one-time passcode in chat.

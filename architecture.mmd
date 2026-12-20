@@ -1,0 +1,34 @@
+flowchart TD
+    A[Customer / Operations User] --> B[Streamlit UI]
+    B --> C[Intake & Context]
+    C --> D[Intent Classification Agent]
+    D --> E{Supported intent?}
+    E -- No --> X[Scope Guard / Safe Fallback]
+    E -- Yes --> F[Specialist Router]
+    F --> G[Loan Agent]
+    F --> H[Card Dispute Agent]
+    F --> I[KYC Agent]
+    F --> J[Fraud / Suspicious Activity Agent]
+    F --> K[General Banking Agent]
+    G --> L[Agentic RAG Retriever]
+    H --> L
+    I --> L
+    K --> L
+    L <--> M[(ChromaDB Vector Store)]
+    M --- N[Approved Policies / FAQs / SOPs]
+    G --> O[Structured Business Tools]
+    O --> P[EMI Calculator / Eligibility / Status Tool]
+    L --> Q[Evidence + Tool Results]
+    P --> Q
+    Q --> R[Validation & Policy Guardrails]
+    J --> R
+    X --> R
+    R --> S{Escalation required?}
+    S -- Yes --> T[Human Review Queue]
+    S -- No --> U[Role-based Response Generator]
+    T --> U
+    U --> V[Final Response]
+    R --> W[(Audit Logger: JSONL)]
+    U --> W
+    W --> Z[Audit History / Export]
+    V --> B

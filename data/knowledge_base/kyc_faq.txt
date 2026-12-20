@@ -1,0 +1,7 @@
+Document: KYC and Account Maintenance FAQ
+Source ID: KYC-FAQ-004
+Version: 1.0 (mock training data)
+1. KYC refresh requirements depend on customer type, risk classification, jurisdiction, and current regulatory policy.
+2. Customers should submit identity and address documents only through bank-approved secure channels.
+3. Staff should verify document requirements against the current KYC checklist before advising a customer.
+4. If identity cannot be verified, documents appear altered, or a customer reports impersonation, stop routine processing and escalate to KYC/fraud operations.

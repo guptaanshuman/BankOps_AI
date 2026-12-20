@@ -1,0 +1,8 @@
+Document: Retail Personal Loan Policy
+Source ID: LOAN-POL-001
+Version: 1.0 (mock training data)
+1. Applicants must meet the bank's minimum age and income criteria. The exact thresholds are product- and jurisdiction-specific and must be confirmed in the current approved product schedule.
+2. Loan approval is subject to identity verification, affordability assessment, credit bureau checks, and bank policy.
+3. A repayment estimate is illustrative only. It is not an approval, offer, or commitment to lend.
+4. Staff must not promise approval or disclose another person's application information.
+5. Cases with suspected identity theft, document tampering, sanctions matches, or unusual account activity must be escalated to the relevant control team.

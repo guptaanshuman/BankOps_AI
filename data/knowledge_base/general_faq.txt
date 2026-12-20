@@ -1,0 +1,6 @@
+Document: General Banking Service FAQ
+Source ID: GEN-FAQ-006
+Version: 1.0 (mock training data)
+1. Confirm customer identity through approved authentication before discussing account-specific details.
+2. General product information may be shared only when supported by current approved product documentation.
+3. If the request is outside the supported banking operations scope, explain the limitation and route to the appropriate service channel.

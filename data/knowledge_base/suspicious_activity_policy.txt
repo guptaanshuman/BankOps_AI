@@ -1,0 +1,8 @@
+Document: Suspicious Activity Handling Policy
+Source ID: AML-POL-005
+Version: 1.0 (mock training data)
+1. Suspicious transactions, account takeover indicators, social engineering, and suspected money laundering are restricted cases.
+2. Do not disclose whether a suspicious activity report or investigation exists or has been filed.
+3. Do not tell a customer how to avoid monitoring, controls, sanctions screening, or reporting.
+4. Preserve relevant information and route the case immediately to authorized fraud/AML operations through approved internal procedures.
+5. Customer-facing staff should use neutral language and must not make accusations or reveal internal detection rules.

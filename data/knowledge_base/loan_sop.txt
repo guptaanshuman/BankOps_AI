@@ -1,0 +1,7 @@
+Document: Loan Servicing SOP
+Source ID: LOAN-SOP-002
+Version: 1.0 (mock training data)
+1. Explain application stages using only the status available in the approved servicing system.
+2. If a customer asks for an EMI estimate, collect principal, annual interest rate, and tenure in months. Use the EMI calculator; label the result as an estimate.
+3. Never infer or fabricate an application status, approval decision, rate, fee, or turnaround time.
+4. Route disputes about a credit decision to the designated lending review process. Do not advise customers to misstate information.
