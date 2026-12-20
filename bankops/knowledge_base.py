@@ -1,7 +1,7 @@
 from pathlib import Path
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_openai import AzureOpenAIEmbeddings
+from langchain_openai import AzureOpenAIEmbeddings, OpenAIEmbeddings
 from langchain_chroma import Chroma
 
 def load_documents(folder: str) -> list[Document]:
@@ -19,18 +19,30 @@ def load_documents(folder: str) -> list[Document]:
             }))
     return docs
 
+def _create_embeddings(settings) -> AzureOpenAIEmbeddings:
+    endpoint = settings.endpoint.rstrip("/")
+    if "openai.azure.com" in endpoint:
+        return AzureOpenAIEmbeddings(
+            azure_deployment=settings.embedding_deployment,
+            azure_endpoint=endpoint,
+            api_key=settings.api_key,
+            api_version=settings.api_version,
+        )
+    return OpenAIEmbeddings(
+        model=settings.embedding_deployment,
+        base_url=f"{endpoint}/deployments/{settings.embedding_deployment}",
+        api_key=settings.api_key,
+        default_headers={"api-key": settings.api_key},
+        default_query={"api-version": settings.api_version},
+    )
+
 def build_vector_store(settings):
     docs = load_documents(settings.kb_dir)
     if not docs:
         raise RuntimeError(f"No .txt/.md knowledge documents found in {settings.kb_dir}")
     splitter = RecursiveCharacterTextSplitter(chunk_size=850, chunk_overlap=120)
     chunks = splitter.split_documents(docs)
-    embeddings = AzureOpenAIEmbeddings(
-        azure_deployment=settings.embedding_deployment,
-        azure_endpoint=settings.endpoint,
-        api_key=settings.api_key,
-        api_version=settings.api_version,
-    )
+    embeddings = _create_embeddings(settings)
     # Rebuild collection to prevent stale chunks after the source docs change.
     store = Chroma(
         collection_name="bankops_knowledge",
@@ -44,12 +56,7 @@ def build_vector_store(settings):
     return store, len(chunks)
 
 def open_vector_store(settings):
-    embeddings = AzureOpenAIEmbeddings(
-        azure_deployment=settings.embedding_deployment,
-        azure_endpoint=settings.endpoint,
-        api_key=settings.api_key,
-        api_version=settings.api_version,
-    )
+    embeddings = _create_embeddings(settings)
     return Chroma(
         collection_name="bankops_knowledge",
         embedding_function=embeddings,

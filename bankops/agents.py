@@ -1,5 +1,5 @@
 import re
-from langchain_openai import AzureChatOpenAI
+from langchain_openai import AzureChatOpenAI, ChatOpenAI
 from .business_tools import calculate_emi
 from .audit import write_audit
 
@@ -67,13 +67,24 @@ def run_pipeline(query: str, audience: str, settings, vector_store=None) -> dict
     llm = None
     if azure_ready(settings):
         try:
-            llm = AzureChatOpenAI(
-                azure_deployment=settings.chat_deployment,
-                azure_endpoint=settings.endpoint,
-                api_key=settings.api_key,
-                api_version=settings.api_version,
-                temperature=0,
-            )
+            endpoint = settings.endpoint.rstrip("/")
+            if "openai.azure.com" in endpoint:
+                llm = AzureChatOpenAI(
+                    azure_deployment=settings.chat_deployment,
+                    azure_endpoint=endpoint,
+                    api_key=settings.api_key,
+                    api_version=settings.api_version,
+                    temperature=0,
+                )
+            else:
+                llm = ChatOpenAI(
+                    model=settings.chat_deployment,
+                    base_url=f"{endpoint}/deployments/{settings.chat_deployment}",
+                    api_key=settings.api_key,
+                    default_headers={"api-key": settings.api_key},
+                    default_query={"api-version": settings.api_version},
+                    temperature=0,
+                )
         except Exception:
             llm = None
 
